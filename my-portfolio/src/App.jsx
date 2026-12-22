@@ -1,122 +1,82 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+// 
+
+
+
+
+import { profileData, skills, projects } from "./data/portfolioData";
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div dir="rtl" className="portfolio-container">
+      {/* القسم التعريفي (Hero) */}
+      <header className="hero">
+        <h1>{profileData.name} ({profileData.englishName})</h1>
+        <h2>{profileData.title}</h2>
+        <p className="bio">{profileData.bio}</p>
+        <div className="social-links">
+          <a href={`mailto:${profileData.email}`}>تواصل عبر الإيميل</a>
+          <a href={profileData.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
+          <a href={profileData.github} target="_blank" rel="noreferrer">
+            GitHub
+          </a>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      </header>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+      {/* قسم المهارات */}
+      <section className="skills-section">
+        <h3>المهارات</h3>
+        <div className="skills-grid">
+          {skills.map((skill, index) => (
+            <span key={index} className="skill-badge">
+              {skill}
+            </span>
+          ))}
         </div>
       </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      {/* قسم المشاريع */}
+      <section className="projects-section">
+        <h3>المشاريع</h3>
+        <div className="projects-grid">
+          {projects.map((project) => (
+            <div key={project.id} className="project-card">
+              {project.image && (
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="project-image"
+                />
+              )}
+              {project.video && (
+                <video controls className="project-video">
+                  <source src={project.video} type="video/mp4" />
+                  المتصفح لا يدعم تشغيل الفيديو.
+                </video>
+              )}
+              <h4>{project.title}</h4>
+              <p className="project-role">{project.role}</p>
+              <p>{project.description}</p>
+              <div className="tags">
+                {project.tags.map((tag, i) => (
+                  <span key={i} className="tag">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              {project.link && project.link !== "#" && (
+                <a href={project.link} target="_blank" rel="noreferrer">
+                  عرض المشروع
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
 }
 
-export default App
+export default App;
